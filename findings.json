@@ -1,0 +1,90 @@
+[
+  {
+    "id": "F-001",
+    "title": "COREUPDATER.EXE execution",
+    "category": "program-execution",
+    "description": "COREUPDATER.EXE executed once on 2020-09-19 03:40:49, uncommon name resembling Windows update, may indicate malicious updater.",
+    "timestamp_utc": "2020-09-19 03:40:49",
+    "confidence": "medium",
+    "source": {
+      "tool": "PECmd",
+      "file": "out/prefetch.csv",
+      "row": 22
+    },
+    "source_row_data": {
+      "ExecutableName": "COREUPDATER.EXE",
+      "RunCount": "1",
+      "LastRun": "2020-09-19 03:40:49",
+      "SourceFilename": "C:\\Szechuan\\case1\\evidence_copy\\Windows\\prefetch\\COREUPDATER.EXE-157C54BB.pf"
+    },
+    "saved_utc": "2026-12-11 17:27:36"
+  },
+  {
+    "id": "F-002",
+    "title": "coreupdate Run entry",
+    "category": "persistence",
+    "description": "Autostart entry \"coreupdate\" in HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run launches a PowerShell command that downloads and executes code, indicating malicious persistence.",
+    "timestamp_utc": "2020-09-19 03:44:03.5402419",
+    "confidence": "medium",
+    "source": {
+      "tool": "RECmd",
+      "file": "out/recmd.csv",
+      "row": 1317
+    },
+    "source_row_data": {
+      "HivePath": "C:\\Szechuan\\case1\\evidence_copy\\Windows\\System32\\config\\SOFTWARE",
+      "Category": "Autoruns",
+      "Description": "Run (SYSTEM)",
+      "KeyPath": "ROOT\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "ValueName": "coreupdate",
+      "ValueData": "%COMSPEC% /b /c start /b /min powershell -nop -w hidden -c \"sleep 0; iex([System.Text.Encoding]::Unicode.GetSt...",
+      "LastWriteTimestamp": "2020-09-19 03:44:03.5402419"
+    },
+    "saved_utc": "2026-12-11 17:57:04"
+  },
+  {
+    "id": "F-003",
+    "title": "Delete Cached Update Binary RunOnce",
+    "category": "persistence",
+    "description": "RunOnce entry \"Delete Cached Update Binary\" in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce deletes a OneDrive update binary, indicating post-execution cleanup of malicious code. Analyst review: normal OneDrive cleanup entry, not malicious.",
+    "timestamp_utc": "2020-09-19 03:37:34.4731170",
+    "confidence": "low",
+    "source": {
+      "tool": "RECmd",
+      "file": "out/recmd.csv",
+      "row": 389
+    },
+    "source_row_data": {
+      "HivePath": "C:\\Szechuan\\case1\\evidence_copy\\Users\\Administrator\\NTUSER.DAT",
+      "Category": "Autoruns",
+      "Description": "RunOnce (NTUSER)",
+      "KeyPath": "ROOT\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+      "ValueName": "Delete Cached Update Binary",
+      "ValueData": "C:\\Windows\\system32\\cmd.exe /q /c del /q \"C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\OneDrive\\Update\\OneDr...",
+      "LastWriteTimestamp": "2020-09-19 03:37:34.4731170"
+    },
+    "saved_utc": "2026-12-11 18:00:09"
+  },
+  {
+    "id": "F-004",
+    "title": "Cruzer Glide 3.0 (Serial 4C530000261130109435) mounted as E:",
+    "category": "usb",
+    "description": "USB mass storage device \"Cruzer Glide 3.0\" with serial 4C530000261130109435 was mounted as drive E: on 2020-09-19 05:08:58.4219485 UTC, indicating removable media usage.",
+    "timestamp_utc": "2020-09-19 05:08:58.4219485",
+    "confidence": "medium",
+    "source": {
+      "tool": "RECmd",
+      "file": "out/recmd.csv",
+      "row": 3460
+    },
+    "source_row_data": {
+      "HivePath": "C:\\Szechuan\\case1\\evidence_copy\\Windows\\System32\\config\\SYSTEM",
+      "Category": "Devices",
+      "Description": "Mounted Devices",
+      "KeyPath": "ROOT\\MountedDevices",
+      "ValueData": "Name: \\DosDevices\\E:",
+      "LastWriteTimestamp": "2020-09-19 05:08:58.4219485"
+    },
+    "saved_utc": "2026-12-11 18:02:13"
+  }
+]
